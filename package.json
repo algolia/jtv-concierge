@@ -1,0 +1,47 @@
+{
+  "name": "jtv-concierge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ask JTV: a conversational shopping panel powered by Algolia Agent Studio.",
+  "scripts": {
+    "dev": "npm run build:loader && vite --host localhost --port 5173 --strictPort",
+    "build": "tsc --noEmit && npm run build:loader && vite build",
+    "build:loader": "node scripts/build-loader.mjs",
+    "preview": "vite preview --port 5173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "algoliasearch": "5.59.0",
+    "instantsearch-ui-components": "0.42.0",
+    "instantsearch.css": "^8.5.1",
+    "instantsearch.js": "4.119.0",
+    "lucide-react": "^0.468.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-instantsearch": "7.51.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "^10.12.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.9.9",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.71.1",
+    "vite": "8.3.2",
+    "vitest": "4.1.11"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

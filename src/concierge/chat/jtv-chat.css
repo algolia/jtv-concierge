@@ -1,0 +1,712 @@
+/* Concierge panel styles. Base widget styles come from instantsearch.css/components/chat.css. */
+
+/* Floating panel under the nav bar (bottom-right belongs to jtv.com's support widget).
+ * `--jtv-concierge-top` is set live by panelAnchor.ts; 11.625rem is the first-paint fallback. */
+.jtv-concierge {
+  --jtv-concierge-top: 11.625rem;
+
+  position: fixed;
+  right: 1.5rem;
+  top: var(--jtv-concierge-top);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  width: min(31.5rem, calc(100vw - 3rem));
+  height: min(50.25rem, calc(100dvh - var(--jtv-concierge-top) - 1.5rem));
+  background: #fff;
+  border: 1px solid var(--line, #ddd);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.75rem 2.5rem rgba(9, 9, 11, 0.18);
+  overflow: hidden;
+  font-family: inherit;
+  color: var(--text, #454545);
+
+  --jtv-concierge-header-bg: var(--color-neutral-grays-neutral-800, #333333);
+  --jtv-concierge-header-fg: #fff;
+  --jtv-concierge-pill-border: #ffffff59;
+  --jtv-concierge-control-hover: #ffffff1f;
+}
+
+/* Corner resize grip. */
+.jtv-concierge-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  /* Above the prompt form, which otherwise wins the hit test at the corner. */
+  z-index: 20;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  background-image: linear-gradient(
+    135deg,
+    transparent 0 5px,
+    var(--muted, #9a9a9a) 5px 6px,
+    transparent 6px 9px,
+    var(--muted, #9a9a9a) 9px 10px,
+    transparent 10px 13px,
+    var(--muted, #9a9a9a) 13px 14px,
+    transparent 14px
+  );
+  cursor: nwse-resize;
+  border-bottom-right-radius: 0.75rem;
+  opacity: 0.65;
+}
+
+.jtv-concierge-resize:hover,
+.jtv-concierge-resize:focus-visible {
+  opacity: 1;
+}
+
+.jtv-concierge-resize:focus-visible {
+  outline: 2px solid #0f6f8f;
+  outline-offset: -2px;
+}
+
+/* No pointer resize on narrow screens (useConciergeWindowControls refuses it too). */
+@media (max-width: 47.9375rem) {
+  .jtv-concierge-resize {
+    display: none;
+  }
+}
+
+/* Collapsed to the title bar. Hidden by CSS, not unmounted, so draft and transcript survive.
+ * No `display` here: it would compete with the `[hidden]` rule below. */
+.jtv-concierge--minimized {
+  height: auto;
+  min-height: 0;
+}
+
+.jtv-concierge--minimized .jtv-concierge-header {
+  cursor: pointer;
+}
+
+.jtv-concierge--minimized .ais-CompareBar,
+.jtv-concierge--minimized .ais-Chat-container > *:not(.jtv-concierge-header) {
+  display: none;
+}
+
+/* With the body hidden, the container must not keep the full `--ais-chat-height`. */
+.jtv-concierge--minimized .ais-ChatInlineLayout .ais-Chat-container {
+  height: auto;
+}
+
+/* Keeps `hidden` working despite `display: flex` above. */
+.jtv-concierge[hidden] {
+  display: none;
+}
+
+.jtv-concierge-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--jtv-concierge-header-bg);
+  color: var(--jtv-concierge-header-fg);
+}
+
+.jtv-concierge-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  /* Takes the slack, pushing the pill and controls right. */
+  margin: 0 auto 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.jtv-concierge-new-search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.875rem;
+  border: 1px solid var(--jtv-concierge-pill-border);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jtv-concierge-new-search:hover {
+  background: var(--jtv-concierge-control-hover);
+}
+
+.jtv-chat-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The panel sets the height, not the widget's 32rem default. */
+.jtv-concierge .ais-ChatInlineLayout {
+  --ais-chat-height: 100%;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.jtv-concierge .ais-Chat,
+.jtv-concierge .ais-Chat-container {
+  flex: 1;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.jtv-concierge .ais-ChatMessages {
+  flex: 1;
+  min-height: 0;
+}
+
+.jtv-concierge-header-actions {
+  display: flex;
+  align-items: center;
+  margin-left: 1rem;
+  gap: 0.475rem;
+}
+
+.jtv-concierge-header-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.jtv-concierge-header-button:hover:not(:disabled) {
+  background: var(--jtv-concierge-control-hover);
+}
+
+.jtv-concierge-header-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The storefront's blue focus ring disappears on the dark bar. */
+.jtv-concierge-header button:focus-visible {
+  outline: 2px solid var(--jtv-concierge-header-fg);
+  outline-offset: 1px;
+}
+
+.jtv-concierge .ais-ChatMessages-scroll {
+  padding: 12px 20px;
+}
+
+/* Product replies sit directly on the panel, without a bubble background (JTV). */
+.jtv-concierge .ais-ChatMessage--left:has(.ais-ChatToolGroupedResults) .ais-ChatMessage-message {
+  background: transparent;
+  padding: 16px 16px 4px;
+}
+
+.jtv-concierge
+  .ais-ChatMessage--left:has(.ais-ChatToolGroupedResults)
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResults-group {
+  padding-inline: 2px;
+}
+
+@media (max-width: 48rem) {
+  .jtv-concierge .ais-ChatMessage--left:has(.ais-ChatToolGroupedResults) .ais-ChatMessage-message {
+    padding: 12px;
+    border-radius: 14px;
+  }
+}
+
+.jtv-concierge .ais-ChatMessage-message {
+  max-width: 92%;
+  padding: 11px 13px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* Size user bubbles to their text instead of the library's 70% cap. */
+.jtv-concierge .ais-ChatMessage[data-role='user'] .ais-ChatMessage-container {
+  max-width: 100%;
+}
+.jtv-concierge .ais-ChatMessage[data-role='user'] .ais-ChatMessage-message {
+  width: max-content;
+  max-width: 100%;
+}
+
+.jtv-concierge .ais-ChatPrompt {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  /* Soft shadow separating the composer from the messages. */
+  background: #fff;
+  box-shadow: 0 -3px 10px rgba(17, 58, 76, 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+/* Pill composer with the send button inside its right edge. */
+.jtv-concierge .ais-ChatPrompt-body {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid #b9bec4;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: none;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.jtv-concierge .ais-ChatPrompt-body:focus-within {
+  border-color: var(--blue, #0076a9);
+}
+
+.jtv-concierge .ais-ChatPrompt-textarea {
+  flex: 1;
+  min-width: 0;
+  /* `rows: 1` (JtvChat) + 15px padding: one line fills the 52px box; each wrap adds a line. */
+  box-sizing: border-box;
+  min-height: 52px;
+  max-height: 148px;
+  padding: 15px 60px 15px 18px;
+  transition: height 90ms ease;
+  border: 0;
+  border-radius: 26px;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.4;
+  resize: none;
+  overflow-y: auto;
+}
+
+.jtv-concierge .ais-ChatPrompt-textarea:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.jtv-concierge .ais-ChatPrompt-body:focus-within {
+  outline: none;
+  box-shadow: none;
+}
+
+.jtv-concierge .ais-ChatPrompt-actions {
+  position: absolute;
+  right: 4px;
+  /* Bottom-anchored so it stays put when the composer grows. */
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.jtv-concierge .ais-ChatPrompt-submit {
+  flex: none;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #1f1f23;
+  box-sizing: border-box;
+}
+
+.jtv-concierge .ais-ChatPrompt-submit svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+}
+
+.jtv-concierge .ais-ChatPrompt-submit::after {
+  content: none;
+}
+
+.jtv-concierge .ais-ChatPrompt-submit:hover:not(:disabled) {
+  background: #f0f2f4;
+  color: #1f1f23;
+}
+
+.jtv-concierge .ais-ChatPrompt-submit:disabled {
+  background: transparent;
+  color: #c9cdd2;
+}
+
+/* JTV star before assistant text and the tool intro (decorative). */
+.jtv-concierge .ais-ChatMessage--left .ais-ChatMessage-message > span:first-child,
+.jtv-concierge .ais-ChatToolGroupedResults-intro {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.4375rem;
+  align-items: start;
+}
+
+.jtv-concierge .ais-ChatMessage--left .ais-ChatMessage-message > span:first-child::before,
+.jtv-concierge .ais-ChatToolGroupedResults-intro::before {
+  content: '';
+  display: block;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  /* Aligns with the first line of text. */
+  margin-top: 0.125rem;
+  background: url('/assets/jtv-star-dark.png') no-repeat center / contain;
+}
+
+.jtv-concierge .ais-ChatMessage--left .ais-ChatMessage-message > span:first-child > *,
+.jtv-concierge .ais-ChatToolGroupedResults-intro > * {
+  grid-column: 2;
+  margin: 0;
+}
+
+.jtv-concierge .ais-ChatMessage--left .ais-ChatMessage-message > span:first-child > * + *,
+.jtv-concierge .ais-ChatToolGroupedResults-intro > * + * {
+  margin-top: 0.75em;
+}
+
+/* Reply links must look like links; the storefront reset strips anchor styling. */
+.jtv-concierge .ais-ChatMessage-message a {
+  color: var(--blue, #0076a9);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Markdown in messages. */
+.jtv-concierge .ais-ChatMessage-message p {
+  margin: 0.75em 0;
+}
+
+.jtv-concierge .ais-ChatMessage-message p:first-child {
+  margin-top: 0;
+}
+
+.jtv-concierge .ais-ChatMessage-message p:last-child {
+  margin-bottom: 0;
+}
+
+.jtv-concierge .ais-ChatMessage-message strong {
+  font-weight: 600;
+  color: var(--text-dark, #2c2c2c);
+}
+
+.jtv-concierge .ais-ChatMessage-message ul,
+.jtv-concierge .ais-ChatMessage-message ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+
+.jtv-concierge .ais-ChatMessage-message li {
+  margin: 0.5em 0;
+}
+
+.jtv-concierge .ais-ChatMessage-message ul {
+  list-style-type: disc;
+}
+
+.jtv-concierge .ais-ChatMessage-message ol {
+  list-style-type: decimal;
+}
+
+/* Grouped results: library layout with larger tiles, hidden `why` lines, edge arrows. */
+.jtv-concierge .ais-ChatToolGroupedResults-groupWhy {
+  display: none;
+}
+
+/* Hide the result count and flatten the header (`display: contents`) so the scroll buttons
+ * position against `.ais-Carousel`. `.ais-ChatMessage-message` outranks chat.css. */
+.jtv-concierge .ais-ChatMessage-message .ais-ChatToolGroupedResultsCarouselHeader {
+  display: contents;
+}
+
+.jtv-concierge .ais-ChatMessage-message .ais-ChatToolGroupedResultsCarouselHeaderCount {
+  display: none;
+}
+
+.jtv-concierge .ais-ChatMessage-message .ais-ChatToolGroupedResultsCarouselHeaderScrollButtons {
+  display: contents;
+}
+
+.jtv-concierge .ais-ChatMessage-message .ais-ChatToolGroupedResultsCarouselHeaderScrollButton {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: #262626;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.jtv-concierge
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResultsCarouselHeaderScrollButton:first-child {
+  left: 0.375rem;
+}
+
+.jtv-concierge
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResultsCarouselHeaderScrollButton:last-child {
+  right: 0.375rem;
+}
+
+.jtv-concierge
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResultsCarouselHeaderScrollButton:hover:not([disabled]) {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.jtv-concierge
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResultsCarouselHeaderScrollButton:focus-visible {
+  outline: 2px solid #262626;
+  outline-offset: 2px;
+}
+
+/* Hidden rather than greyed out when there is nothing to scroll. */
+.jtv-concierge
+  .ais-ChatMessage-message
+  .ais-ChatToolGroupedResultsCarouselHeaderScrollButton[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jtv-concierge .ais-ChatMessage-message .ais-ChatToolGroupedResultsCarouselHeaderScrollButton svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.jtv-concierge .ais-ChatToolGroupedResults .ais-Carousel-list {
+  grid-auto-columns: min(32%, 180px);
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding-block: 0.5rem;
+  padding-inline: 0.25rem;
+  scrollbar-width: none;
+}
+
+.jtv-concierge .ais-ChatToolGroupedResults .ais-Carousel-list::-webkit-scrollbar {
+  display: none;
+}
+
+.jtv-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* No frame: catalogue photos are already on white. */
+.jtv-chat-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #fff;
+  font-size: 0.75rem;
+  color: var(--muted, #707070);
+}
+
+/* 2.5% black overlay, matching JTV's `.pdp-image-overlay`. */
+.jtv-chat-card-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: #000;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+.jtv-chat-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 150ms ease;
+}
+
+.jtv-chat-card:hover .jtv-chat-card-image img {
+  transform: scale(1.04);
+}
+
+/* Full screen on narrow viewports. Collapsed, the bar stays under the nav. */
+@media (max-width: 48rem) {
+  .jtv-concierge {
+    inset: 0;
+    width: 100vw;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .jtv-concierge--minimized {
+    top: var(--jtv-concierge-top);
+    bottom: auto;
+    height: auto;
+  }
+}
+
+/* Empty state: heading, lead sentence, starter chips (JTV, 2026-11-12). */
+.jtv-chat-starters {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 28px 20px;
+  text-align: left;
+}
+
+.jtv-chat-starters-title {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text, #454545);
+}
+
+.jtv-chat-starters-lead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text, #454545);
+}
+
+.jtv-chat-starters-mark {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Fixed 30px gap (JTV's spacing), regardless of panel height. */
+.jtv-chat-starters-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  margin: 0;
+  padding: 22px 0 0;
+  list-style: none;
+}
+
+.jtv-chat-starter {
+  max-width: 100%;
+  padding: 11px 18px;
+  border: 1px solid #d3dce1;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text, #454545);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.jtv-chat-starter:hover:not(:disabled) {
+  border-color: var(--blue, #0076a9);
+  color: var(--blue, #0076a9);
+  background: #f6f9fb;
+}
+
+.jtv-chat-starter:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Disclaimer line under the composer. */
+.jtv-concierge .ais-ChatPrompt-disclaimer {
+  display: block;
+  margin: 0;
+  padding: 8px 14px 2px;
+  color: #8a8f98;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Inline turn status under the shopper's question. */
+.jtv-chat-loader {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 6px 2px;
+  color: var(--muted, #707070);
+  font-size: 15px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.jtv-chat-loader-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+  align-items: center;
+}
+
+.jtv-chat-loader-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue, #0076a9);
+  animation: jtv-status-pulse 1.4s ease-in-out infinite;
+}
+
+.jtv-chat-loader-dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.jtv-chat-loader-dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+@keyframes jtv-status-pulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}

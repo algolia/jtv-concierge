@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/concierge/
+test-results/
+playwright-report/
+.env*
+!.env.example
+.DS_Store
+*.log

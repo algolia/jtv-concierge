@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask JTV: embed example</title>
+    <link rel="stylesheet" href="/examples/host.css" />
+  </head>
+  <body>
+    <header class="host-header">
+      <span class="host-logo">Host site</span>
+      <form id="siteSearchForm" role="search" onsubmit="event.preventDefault()">
+        <input type="search" name="q" placeholder="Search products" aria-label="Search products" />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+    <main class="host-main">
+      <h1>Embed example</h1>
+      <p>
+        The <strong>Ask JTV</strong> chip in the search bar comes from the one script tag below.
+        Type a search and click the chip to hand the text to the Concierge. Product clicks navigate
+        using <code>data-jtv-pdp-template</code>.
+      </p>
+      <p>For the direct React integration, see <a href="/react.html">the React example</a>.</p>
+    </main>
+
+    <script
+      src="/concierge/loader.js"
+      data-jtv-target="#siteSearchForm"
+      data-jtv-pdp-template="https://www.jtv.com/product/{id}"
+      data-jtv-panel-url="/src/embed/frame.html"
+      defer
+    ></script>
+  </body>
+</html>

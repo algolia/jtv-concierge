@@ -1,0 +1,78 @@
+/* Neutral stand-in for the host site: a header with a search form. Not part of the Concierge. */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #333;
+  background: #fafafa;
+}
+
+.host-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.host-logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+#siteSearchForm {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 640px;
+  border: 1px solid #aaa;
+  border-radius: 24px;
+  padding: 2px 4px 2px 16px;
+  background: #fff;
+}
+
+#siteSearchForm input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 10px 0;
+  font: inherit;
+  outline: none;
+}
+
+#siteSearchForm button[type='submit'] {
+  border: 0;
+  border-radius: 20px;
+  padding: 8px 16px;
+  background: #123;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.host-main {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 24px;
+  line-height: 1.5;
+}
+
+.host-main code {
+  background: #eee;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* The React example's own entry button, styled like the embed loader's chip. */
+#siteSearchForm button[type='button'] {
+  margin-left: 6px;
+  border: 1px solid #bcd9e6;
+  border-radius: 30px;
+  padding: 7px 16px;
+  background: #eaf4f8;
+  color: #0076a9;
+  font:
+    700 13px/1 Arial,
+    sans-serif;
+  cursor: pointer;
+}

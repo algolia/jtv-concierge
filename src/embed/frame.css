@@ -1,0 +1,62 @@
+/* Base styles for the embed frame: brand font, colour tokens the panel reads, and a minimal reset. */
+@font-face {
+  font-family: Lato;
+  src: url('/assets/Lato-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url('/assets/Lato-Bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url('/assets/Lato-Black.woff') format('woff');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lato;
+  src: url('/assets/Lato-Light.woff') format('woff');
+  font-weight: 300;
+  font-display: swap;
+}
+
+:root {
+  font-family: Lato, Arial, sans-serif;
+  color: #454545;
+  background: #fff;
+  font-synthesis: none;
+  color-scheme: light;
+  --blue: #0076a9;
+  --text: #454545;
+  --line: #ddd;
+  --muted: #707070;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
